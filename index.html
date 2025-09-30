@@ -8,17 +8,19 @@
     <style>
         /* Enhanced modern styling */
         :root {
-            --primary-color: #0ea5e9;
-            --primary-dark: #0369a1;
-            --gradient-start: #1e40af;
-            --gradient-mid: #0284c7;
-            --gradient-end: #f0f9ff;
-            --accent: #06b6d4;
-            --text-color: #0f172a;
+            --primary-color: #1e3a8a;
+            --primary-dark: #172554;
+            --gradient-start: #0a1023;
+            --gradient-mid: #4a5568;
+            --gradient-end: #ffffff;
+            --accent: #3b82f6;
+            --text-color: #1e293b;
             --text-light: #64748b;
             --card-bg: rgba(255, 255, 255, 0.95);
-            --card-border: rgba(148, 163, 184, 0.1);
-            --hover-bg: rgba(241, 245, 249, 0.8);
+            --card-border: rgba(148, 163, 184, 0.2);
+            --hover-bg: rgba(241, 245, 249, 0.9);
+            --navy-blue: #1e3a8a;
+            --grey: #4a5568;
         }
 
         * {
@@ -44,12 +46,30 @@
             color: var(--text-color);
             background: linear-gradient(
                 135deg,
-                var(--gradient-start) 0%,
-                var(--gradient-mid) 50%,
-                var(--gradient-end) 100%
+                var(--navy-blue) 0%,
+                var(--grey) 65%,
+                white 100%
             );
             background-attachment: fixed;
             min-height: 100vh;
+            position: relative;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                45deg,
+                rgba(255, 255, 255, 0.03) 0px,
+                rgba(255, 255, 255, 0.03) 1px,
+                transparent 1px,
+                transparent 10px
+            );
+            pointer-events: none;
         }
 
         /* Smooth scrolling */
@@ -82,14 +102,27 @@
         }
 
         header {
-            background: rgba(255, 255, 255, 0.9);
+            background: rgba(30, 58, 138, 0.95);
             backdrop-filter: blur(8px);
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
             padding: 1rem 0;
             position: fixed;
             width: 100%;
             top: 0;
             z-index: 1000;
+        }
+
+        header h1 {
+            color: white;
+        }
+
+        header nav a {
+            color: rgba(255, 255, 255, 0.9) !important;
+            transition: color 0.3s ease;
+        }
+
+        header nav a:hover {
+            color: white !important;
         }
 
         nav {
@@ -160,11 +193,34 @@
             backdrop-filter: blur(12px);
             padding: 1.5rem;
             border-radius: 12px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 6px rgba(30, 58, 138, 0.1);
             border: 1px solid var(--card-border);
             transition: all 0.3s ease;
             animation: fadeIn 0.6s ease-out;
             cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(
+                90deg,
+                var(--navy-blue),
+                var(--grey),
+                white
+            );
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .skill-card:hover::before {
+            opacity: 1;
         }
 
         .skill-card:hover {
@@ -278,6 +334,8 @@
                 <li><a href="#about">About</a></li>
                 <li><a href="#skills">Skills</a></li>
                 <li><a href="#projects">Projects</a></li>
+                <li><a href="#resume">Resume</a></li>
+                <li><a href="#certifications">Certifications</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
         </nav>
@@ -411,6 +469,91 @@
         </div>
     </section>
 
+    <section id="resume" class="container" style="padding: 4rem 0;">
+        <h2>Professional Experience</h2>
+        <div class="timeline" style="position: relative; padding: 2rem 0;">
+            <!-- Timeline line -->
+            <div style="position: absolute; left: 50%; width: 2px; height: 100%; background: var(--primary-color); transform: translateX(-50%);"></div>
+            
+            <!-- Experience Items -->
+            <div class="timeline-items" style="position: relative;">
+                <!-- Current Role -->
+                <div class="timeline-item" style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 3rem;">
+                    <div class="timeline-content skill-card" style="margin-right: auto; width: 100%;">
+                        <span class="date" style="color: var(--primary-color); font-weight: 500;">2023 - Present</span>
+                        <h3>Senior DevOps Engineer</h3>
+                        <p class="company" style="color: var(--text-light); margin-bottom: 1rem;">Leading Tech Company</p>
+                        <ul>
+                            <li>Led cloud migration initiatives resulting in 40% cost reduction</li>
+                            <li>Implemented GitOps practices improving deployment reliability by 85%</li>
+                            <li>Architected multi-cloud solutions for high-availability systems</li>
+                            <li>Mentored junior engineers and established best practices</li>
+                        </ul>
+                    </div>
+                    <div style="width: 100%;"></div>
+                </div>
+
+                <!-- Previous Role -->
+                <div class="timeline-item" style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 3rem;">
+                    <div style="width: 100%;"></div>
+                    <div class="timeline-content skill-card" style="margin-left: auto; width: 100%;">
+                        <span class="date" style="color: var(--primary-color); font-weight: 500;">2021 - 2023</span>
+                        <h3>Cloud Infrastructure Engineer</h3>
+                        <p class="company" style="color: var(--text-light); margin-bottom: 1rem;">Financial Technology Firm</p>
+                        <ul>
+                            <li>Designed and implemented CI/CD pipelines reducing deployment time by 60%</li>
+                            <li>Managed Kubernetes clusters across multiple environments</li>
+                            <li>Implemented infrastructure as code using Terraform and CloudFormation</li>
+                            <li>Achieved 99.99% uptime for critical systems</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Earlier Role -->
+                <div class="timeline-item" style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                    <div class="timeline-content skill-card" style="margin-right: auto; width: 100%;">
+                        <span class="date" style="color: var(--primary-color); font-weight: 500;">2020 - 2021</span>
+                        <h3>Systems Engineer</h3>
+                        <p class="company" style="color: var(--text-light); margin-bottom: 1rem;">Healthcare Technology Company</p>
+                        <ul>
+                            <li>Automated deployment processes reducing manual effort by 70%</li>
+                            <li>Implemented monitoring and alerting systems</li>
+                            <li>Maintained HIPAA compliance in cloud environments</li>
+                            <li>Collaborated with development teams to optimize workflows</li>
+                        </ul>
+                    </div>
+                    <div style="width: 100%;"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="certifications" class="container" style="padding: 4rem 0;">
+        <h2>Certifications & Education</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 2rem;">
+            <div class="skill-card">
+                <h3>AWS Certified Solutions Architect - Professional</h3>
+                <p class="date" style="color: var(--primary-color);">2024</p>
+                <p>Amazon Web Services</p>
+            </div>
+            <div class="skill-card">
+                <h3>Google Cloud Professional Cloud Architect</h3>
+                <p class="date" style="color: var(--primary-color);">2023</p>
+                <p>Google Cloud Platform</p>
+            </div>
+            <div class="skill-card">
+                <h3>Certified Kubernetes Administrator (CKA)</h3>
+                <p class="date" style="color: var(--primary-color);">2023</p>
+                <p>Cloud Native Computing Foundation</p>
+            </div>
+            <div class="skill-card">
+                <h3>HashiCorp Certified Terraform Associate</h3>
+                <p class="date" style="color: var(--primary-color);">2022</p>
+                <p>HashiCorp</p>
+            </div>
+        </div>
+    </section>
+
     <section id="achievements" class="container" style="padding: 4rem 0;">
         <h2>Key Achievements</h2>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-top: 2rem;">
@@ -463,15 +606,28 @@
                     </button>
                 </form>
             </div>
+            <div class="contact-info" style="text-align: center; margin: 2rem 0;">
+                <div class="contact-item" style="margin: 1rem 0;">
+                    <i class="fas fa-phone" style="color: var(--primary-color);"></i>
+                    <a href="tel:+2348037448023" style="text-decoration: none; color: var(--text-color);">+234 803 744 8023</a>
+                </div>
+                <div class="contact-item" style="margin: 1rem 0;">
+                    <i class="fas fa-envelope" style="color: var(--primary-color);"></i>
+                    <a href="mailto:nicholasanyado@gmail.com" style="text-decoration: none; color: var(--text-color);">nicholasanyado@gmail.com</a>
+                </div>
+            </div>
             <div class="contact-links" style="margin-top: 2rem;">
-                <a href="mailto:your.email@example.com" class="social-link">
+                <a href="mailto:nicholasanyado@gmail.com" class="social-link">
                     <i class="fas fa-envelope"></i> Email
                 </a>
-                <a href="https://linkedin.com/in/your-profile" target="_blank" class="social-link">
+                <a href="https://linkedin.com/in/nicholas-anyado" target="_blank" class="social-link">
                     <i class="fab fa-linkedin"></i> LinkedIn
                 </a>
-                <a href="https://github.com/your-username" target="_blank" class="social-link">
+                <a href="https://github.com/Nicholas-hub5" target="_blank" class="social-link">
                     <i class="fab fa-github"></i> GitHub
+                </a>
+                <a href="#" class="social-link download-resume" onclick="alert('Resume download will be implemented')">
+                    <i class="fas fa-file-download"></i> Download Resume
                 </a>
             </div>
         </div>
@@ -481,6 +637,65 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     
     <style>
+        /* Print styles */
+        @media print {
+            body {
+                background: white !important;
+                color: black !important;
+            }
+            .skill-card {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+            header, footer {
+                display: none !important;
+            }
+        }
+
+        /* Dark mode support */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --card-bg: rgba(30, 41, 59, 0.95);
+                --text-color: #f1f5f9;
+                --text-light: #94a3b8;
+            }
+        }
+
+        .timeline-item {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .timeline-content {
+            position: relative;
+        }
+
+        .timeline-content::before {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            top: 24px;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content::before {
+            right: -31px;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content::before {
+            left: -31px;
+        }
+
         .achievement {
             text-align: center;
         }
