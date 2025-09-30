@@ -639,7 +639,7 @@
         <div class="container">
             <h2>Get in Touch</h2>
             <div class="contact-form skill-card" style="max-width: 600px; margin: 2rem auto;">
-                <form id="contact-form" onsubmit="return false;">
+                <form id="contact-form" onsubmit="submitForm(event)">
                     <div style="margin-bottom: 1rem;">
                         <label for="name">Name</label>
                         <input type="text" id="name" name="name" required 
@@ -656,9 +656,10 @@
                             style="width: 100%; padding: 0.5rem; border-radius: 4px; border: 1px solid var(--card-border);"></textarea>
                     </div>
                     <button type="submit" 
-                        style="background: var(--primary-color); color: white; padding: 0.75rem 1.5rem; border: none; border-radius: 4px; cursor: pointer; transition: background 0.3s ease;">
+                        style="background: var(--primary-color); color: white; padding: 0.75rem 1.5rem; border: none; border-radius: 4px; cursor: pointer; transition: all 0.3s ease;">
                         Send Message
                     </button>
+                    <div id="form-status" style="margin-top: 1rem; text-align: center; display: none;"></div>
                 </form>
             </div>
             <div class="contact-info" style="text-align: center; margin: 2rem 0;">
